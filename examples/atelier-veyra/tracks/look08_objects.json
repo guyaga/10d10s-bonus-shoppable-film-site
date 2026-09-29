@@ -1,0 +1,25 @@
+{
+ "context": "A fashion model walks from the far end of a runway toward the camera, spins once, then poses; she has long auburn hair and wears a belted ivory trench coat, a brown knit at the neckline, a champagne satin midi skirt, brown knee-high boots and carries a large tan suede tote.",
+ "objects": [
+  {
+   "name": "trench",
+   "desc": "the ivory belted trench coat (body of the coat)"
+  },
+  {
+   "name": "knit",
+   "desc": "the chocolate-brown knit visible at her neckline"
+  },
+  {
+   "name": "skirt",
+   "desc": "the champagne satin midi skirt visible below the trench"
+  },
+  {
+   "name": "tote",
+   "desc": "the large tan suede tote bag"
+  },
+  {
+   "name": "boots",
+   "desc": "her brown knee-high boots (both legs as one box)"
+  }
+ ]
+}

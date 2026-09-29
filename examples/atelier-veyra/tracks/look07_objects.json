@@ -1,0 +1,25 @@
+{
+ "context": "A fashion model walks from the far end of a runway toward the camera, spins once, then poses; she wears a camel open coat, ivory turtleneck, black wide trousers, black ankle boots and carries a small black top-handle bag.",
+ "objects": [
+  {
+   "name": "coat",
+   "desc": "the camel wool overcoat (body of the coat)"
+  },
+  {
+   "name": "knit",
+   "desc": "the ivory turtleneck visible at her neck and chest"
+  },
+  {
+   "name": "trousers",
+   "desc": "the black wide-leg trousers"
+  },
+  {
+   "name": "bag",
+   "desc": "the small black leather top-handle bag"
+  },
+  {
+   "name": "boots",
+   "desc": "her black pointed ankle boots (both feet as one box)"
+  }
+ ]
+}

@@ -1,0 +1,351 @@
+{
+  "title": "Atelier Veyra Runway Shop",
+  "description": "A live, shoppable runway film. Tap any piece as she walks.",
+  "brand": {
+    "name": "Atelier Veyra",
+    "tag": "AW26",
+    "eyebrow": "Runway · Autumn / Winter 26",
+    "ticker": [
+      "Atelier Veyra",
+      "AW26",
+      "Shop the show",
+      "Tap anything she wears"
+    ],
+    "note": "Atelier Veyra is a fictional label made for this demo. Nothing here is for sale and checkout charges nothing.",
+    "credits": "Film: Seedance 2.5 · Product stills: GPT Image 2.5 · Shop layer: live HTML tracked to the film frame by frame · A Guyaga demo"
+  },
+  "currency": {
+    "code": "USD",
+    "locale": "en-US"
+  },
+  "copy": {
+    "headline": "{scene}, <em>shoppable</em> as she walks",
+    "hint": "Tap a dot to shop what she is wearing",
+    "heroTitle": "Shop<br>the show.",
+    "heroSub": "Every piece she wears is live. Tap it, pick a size, keep watching.",
+    "heroKicker": "Live · AW26 runway"
+  },
+  "sale": {
+    "pct": 0.2,
+    "window": [
+      14.5,
+      29.5
+    ],
+    "label": "Flash sale · 20% off",
+    "sub": "the complete look"
+  },
+  "scenes": [
+    {
+      "id": "look07",
+      "label": "Look 07",
+      "palette": "camel, ivory, black",
+      "blurb": "A camel overcoat thrown over ivory silk and black wool. Every dot on the runway is a live product: tap it, pick a size, and it goes in your bag without leaving the show.",
+      "video": "media/look07.mp4",
+      "poster": "media/look07.jpg",
+      "track": "tracks/SHOP07_vtrack.json",
+      "bestWindow": [
+        13,
+        27
+      ],
+      "stills": [
+        {
+          "t": 6.0,
+          "caption": "The walk"
+        },
+        {
+          "t": 12.2,
+          "caption": "The turn"
+        },
+        {
+          "t": 17.5,
+          "caption": "The pose"
+        },
+        {
+          "t": 25.0,
+          "caption": "Close"
+        }
+      ],
+      "items": [
+        {
+          "key": "coat",
+          "word": "COAT",
+          "name": "The Camel Overcoat",
+          "material": "Brushed wool, 100%",
+          "details": [
+            "Double-breasted, below the knee",
+            "Dropped shoulder, wide notch lapel",
+            "Tortoiseshell buttons"
+          ],
+          "price": 890,
+          "side": "L",
+          "anchor": [
+            0.3,
+            0.3
+          ],
+          "sizes": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL"
+          ],
+          "defaultSize": "M",
+          "img": "items/07_coat.webp"
+        },
+        {
+          "key": "knit",
+          "word": "KNIT",
+          "name": "Silk Rib Turtleneck",
+          "material": "Silk-blend fine gauge",
+          "details": [
+            "Slim fit with ribbed cuffs and hem",
+            "Soft natural sheen"
+          ],
+          "price": 240,
+          "side": "R",
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "sizes": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL"
+          ],
+          "defaultSize": "M",
+          "img": "items/07_knit.webp"
+        },
+        {
+          "key": "trousers",
+          "word": "TROUSER",
+          "name": "Pleated Wide Trouser",
+          "material": "Wool twill",
+          "details": [
+            "High waist with sharp front pleats",
+            "Wide leg, long break"
+          ],
+          "price": 360,
+          "side": "L",
+          "anchor": [
+            0.5,
+            0.4
+          ],
+          "sizes": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL"
+          ],
+          "defaultSize": "M",
+          "img": "items/07_trousers.webp"
+        },
+        {
+          "key": "bag",
+          "word": "BAG",
+          "name": "Mini Frame Bag",
+          "material": "Smooth calf leather",
+          "details": [
+            "Slim gold-tone clasp",
+            "Detachable shoulder strap"
+          ],
+          "price": 520,
+          "side": "R",
+          "anchor": [
+            0.5,
+            0.6
+          ],
+          "sizes": [
+            "One size"
+          ],
+          "defaultSize": "One size",
+          "img": "items/07_bag.webp"
+        },
+        {
+          "key": "boots",
+          "word": "BOOTS",
+          "name": "Pointed Ankle Boot",
+          "material": "Polished calf leather",
+          "details": [
+            "7 cm block heel",
+            "Pointed toe"
+          ],
+          "price": 410,
+          "side": "L",
+          "anchor": [
+            0.28,
+            0.55
+          ],
+          "sizes": [
+            "EU 36",
+            "EU 37",
+            "EU 38",
+            "EU 39",
+            "EU 40",
+            "EU 41"
+          ],
+          "defaultSize": "EU 38",
+          "img": "items/07_boots.webp"
+        }
+      ]
+    },
+    {
+      "id": "look08",
+      "label": "Look 08",
+      "palette": "ivory, chocolate, champagne",
+      "blurb": "An ivory trench belted over chocolate cashmere and a champagne satin skirt. Same live layer: tracked dots, product cards and a flash price that only exists while the countdown runs.",
+      "video": "media/look08.mp4",
+      "poster": "media/look08.jpg",
+      "track": "tracks/SHOP08_vtrack.json",
+      "bestWindow": [
+        13,
+        27
+      ],
+      "stills": [
+        {
+          "t": 6.0,
+          "caption": "The walk"
+        },
+        {
+          "t": 12.2,
+          "caption": "The turn"
+        },
+        {
+          "t": 17.5,
+          "caption": "The pose"
+        },
+        {
+          "t": 25.0,
+          "caption": "Close"
+        }
+      ],
+      "items": [
+        {
+          "key": "trench",
+          "word": "TRENCH",
+          "name": "The Ivory Trench",
+          "material": "Cotton gabardine",
+          "details": [
+            "Double-breasted with storm flap",
+            "Wide self-belt",
+            "Buckled cuff straps"
+          ],
+          "price": 780,
+          "side": "L",
+          "anchor": [
+            0.3,
+            0.32
+          ],
+          "sizes": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL"
+          ],
+          "defaultSize": "M",
+          "img": "items/08_trench.webp"
+        },
+        {
+          "key": "knit",
+          "word": "CASHMERE",
+          "name": "Cashmere Rib Knit",
+          "material": "Cashmere, 100%",
+          "details": [
+            "Relaxed crewneck",
+            "Dense rib texture"
+          ],
+          "price": 320,
+          "side": "R",
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "sizes": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL"
+          ],
+          "defaultSize": "M",
+          "img": "items/08_knit.webp"
+        },
+        {
+          "key": "skirt",
+          "word": "SATIN",
+          "name": "Satin Midi Skirt",
+          "material": "Silk satin",
+          "details": [
+            "Bias cut with a fluid drape",
+            "Elastic waistband"
+          ],
+          "price": 290,
+          "side": "L",
+          "anchor": [
+            0.5,
+            0.45
+          ],
+          "sizes": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL"
+          ],
+          "defaultSize": "M",
+          "img": "items/08_skirt.webp"
+        },
+        {
+          "key": "tote",
+          "word": "TOTE",
+          "name": "Suede Tote",
+          "material": "Tan suede",
+          "details": [
+            "Two slim leather handles",
+            "Unlined, soft structure"
+          ],
+          "price": 460,
+          "side": "R",
+          "anchor": [
+            0.5,
+            0.55
+          ],
+          "sizes": [
+            "One size"
+          ],
+          "defaultSize": "One size",
+          "img": "items/08_tote.webp"
+        },
+        {
+          "key": "boots",
+          "word": "BOOTS",
+          "name": "Knee Boot",
+          "material": "Smooth calf leather",
+          "details": [
+            "8 cm slim heel",
+            "Almond toe, knee height"
+          ],
+          "price": 540,
+          "side": "L",
+          "anchor": [
+            0.25,
+            0.4
+          ],
+          "sizes": [
+            "EU 36",
+            "EU 37",
+            "EU 38",
+            "EU 39",
+            "EU 40",
+            "EU 41"
+          ],
+          "defaultSize": "EU 38",
+          "img": "items/08_boots.webp"
+        }
+      ]
+    }
+  ]
+}

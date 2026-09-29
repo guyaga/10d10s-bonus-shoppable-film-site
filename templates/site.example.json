@@ -1,0 +1,44 @@
+{
+  "title": "Maison Example Film Shop",
+  "description": "A live, shoppable product film. Tap any piece while it plays.",
+  "lang": "en",
+  "dir": "ltr",
+  "brand": {
+    "name": "Maison Example",
+    "tag": "SS27",
+    "eyebrow": "Film · Spring / Summer 27",
+    "ticker": ["Maison Example", "SS27", "Shop the film"],
+    "note": "A concept store. Nothing here is for sale.",
+    "credits": "Film: Seedance 2.5 · Stills: GPT Image 2.5"
+  },
+  "currency": { "code": "USD", "locale": "en-US" },
+  "theme": {
+    "ground": "#EDE6DA", "paper": "#F6F1E8", "ink": "#16130F", "ink2": "#5E554A", "line": "#D3C8B6",
+    "accent": "#D8321F", "accentInk": "#FFF4EE", "stage": "#0E0C0A"
+  },
+  "copy": {
+    "headline": "{scene}, <em>shoppable</em> as it plays",
+    "heroTitle": "Shop<br>the film.",
+    "heroSub": "Every piece on screen is live. Tap it, pick a size, keep watching."
+  },
+  "sale": { "pct": 0.2, "window": [14.5, 29.5], "label": "Flash sale · 20% off", "sub": "the complete look" },
+  "checkoutUrl": null,
+  "scenes": [
+    {
+      "id": "look01",
+      "label": "Look 01",
+      "palette": "sand, ink, red",
+      "blurb": "One or two sentences about this look.",
+      "video": "film/look01.mp4",
+      "music": "audio/bed.mp3",
+      "track": "tracks/look01.json",
+      "stills": [ { "t": 6, "caption": "The walk" }, { "t": 12, "caption": "The turn" }, { "t": 18, "caption": "The pose" }, { "t": 25, "caption": "Close" } ],
+      "items": [
+        { "key": "coat", "word": "COAT", "name": "The Coat", "material": "Wool, 100%", "details": ["Detail one", "Detail two"],
+          "price": 890, "side": "L", "anchor": [0.3, 0.3], "sizes": ["XS", "S", "M", "L", "XL"], "defaultSize": "M", "img": "stills/coat.png" },
+        { "key": "bag", "word": "BAG", "name": "The Bag", "material": "Calf leather", "details": ["Detail one"],
+          "price": 520, "side": "R", "anchor": [0.5, 0.6], "sizes": ["One size"], "img": "stills/bag.png" }
+      ]
+    }
+  ]
+}

@@ -33,7 +33,18 @@ def token():
     sys.exit("No Netlify token. Set NETLIFY_AUTH_TOKEN (User settings → Applications → Personal access tokens) or run `netlify login`.")
 
 
-def call(method, path, tok, body=None, ctype="application/json"):
+def call(method, path, tok, body=None, ctype="application/json", tries=6):
+    for n in range(tries):
+        r = _call(method, path, tok, body, ctype)
+        if r.get("_status") != 429:
+            return r
+        wait = 10 * (n + 1)
+        print(f"Netlify rate limit, retrying in {wait}s")
+        time.sleep(wait)
+    return r
+
+
+def _call(method, path, tok, body=None, ctype="application/json"):
     data = body if isinstance(body, (bytes, type(None))) else json.dumps(body).encode()
     req = urllib.request.Request(API + path, data=data, method=method,
                                  headers={"Authorization": f"Bearer {tok}", "Content-Type": ctype})
@@ -55,11 +66,13 @@ def main():
         sys.exit(f"{folder} has no index.html; build first")
 
     site = call("GET", f"/sites/{a.site}.netlify.app", tok)
-    if "_status" in site:
+    if site.get("_status") == 404:
         site = call("POST", "/sites", tok, {"name": a.site})
         if "_status" in site:
             sys.exit(f"could not create site {a.site}: {site['_error']}")
         print("created site", site["ssl_url"])
+    elif "_status" in site:
+        sys.exit(f"could not look up site {a.site}: {site['_status']} {site['_error']}")
 
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:

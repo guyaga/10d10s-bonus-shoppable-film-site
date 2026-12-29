@@ -2,7 +2,7 @@
 
 These are the exact prompts behind https://atelier-veyra-runway-shop.netlify.app. Swap the nouns; keep the structure.
 
-## 1. Product stills (GPT Image 2 / 2.5): one per piece
+## 1. Product stills (GPT Image 2.5): one per piece
 
 ```
 <ONE SENTENCE: the item, colour, material, cut, hardware>. Luxury fashion e-commerce product photograph, the single

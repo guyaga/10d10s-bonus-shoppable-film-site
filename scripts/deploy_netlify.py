@@ -1,7 +1,7 @@
 """Deploy a built site folder to Netlify through the REST API (no CLI needed; the CLI can hang on Windows).
 
-    python deploy_netlify.py dist --site my-shop            # create the site if missing, deploy to production
-    python deploy_netlify.py dist --site my-shop --draft    # unique preview URL, production untouched
+    python deploy_netlify.py dist --site my-shop            # draft: a unique preview URL, production untouched (default)
+    python deploy_netlify.py dist --site my-shop --prod     # publish to <name>.netlify.app: only after the user says yes
 
 Token: NETLIFY_AUTH_TOKEN, else the token saved by `netlify login` (netlify CLI config.json).
 """
@@ -59,8 +59,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("folder")
     ap.add_argument("--site", required=True, help="Netlify site name (becomes <name>.netlify.app)")
-    ap.add_argument("--draft", action="store_true")
+    ap.add_argument("--draft", action="store_true", help="(default) a preview URL; production is untouched")
+    ap.add_argument("--prod", action="store_true", help="publish to the live site: only after the user says yes")
     a = ap.parse_args()
+    a.draft = not a.prod
     tok, folder = token(), Path(a.folder).resolve()
     if not (folder / "index.html").is_file():
         sys.exit(f"{folder} has no index.html; build first")

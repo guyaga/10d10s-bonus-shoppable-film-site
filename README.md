@@ -1,50 +1,52 @@
 # Shoppable Film Site: a Claude Code skill
 
-**Turn an AI product film into a store you can shop while it plays.** Tracked hotspots ride on every piece in the
-film. Stomp titles travel beside each piece on the beat. A flash sale counts down on the film's own clock. The
-scroll layer adds a full-bleed hero that settles into the player, a "piece by piece" story where the camera zooms
-onto each product, a parallax lookbook and a working bag.
-
-Live example: **https://atelier-veyra-runway-shop.netlify.app**
+**Turn an AI product film into a store you can shop while it plays.**
 
 ![cover](cover.png)
 
-> סקיל ל-Claude Code שהופך סרטון מוצר שנוצר ב-AI לחנות חיה: נקודות שעוקבות אחרי כל פריט בסרטון פריים-אחר-פריים,
-> כרטיס מוצר בלחיצה, כותרות סטומפ בסגנון After Effects, מבצע בזק עם ספירה לאחור שרץ על השעון של הסרטון,
-> ואפקטי גלילה: הירו במסך מלא שמתכווץ לנגן, זום על כל פריט בגלילה, לוקבוק פרלקסה וסל קניות עובד.
-> GPT Image 2.5 לתמונות המוצר → Seedance 2.5 לסרטון → Gemini + optical flow למעקב → site.json אחד → Netlify.
+## What it makes
+A one-page store whose hero is a product film. Dots follow every product in the film frame by frame; tap one and a
+product card opens with Add to bag. Stomp titles travel beside each piece on the beat, a flash sale counts down on the
+film's own clock, and the scroll layer adds a hero that settles into the player, a "piece by piece" zoom story, a
+parallax lookbook and a working bag (demo checkout, or your real checkout or buy links).
+Live example: **https://atelier-veyra-runway-shop.netlify.app**
 
-## Install
+## What you need
+- Claude Code, Python 3.10+, ffmpeg, Node 18+.
+- `GEMINI_API_KEY` (free tier is enough): product tracking with Gemini Helium and Nano Banana 3 product stills.
+- A video route for the film: fal is the default (genmedia CLI or `FAL_KEY`), or `PIKA_API_KEY`, or the Higgsfield CLI.
+- A Netlify account: `netlify login` or `NETLIFY_AUTH_TOKEN`. Every site goes to a draft URL first.
+- Optional: `OPENAI_API_KEY` with the gpt2-image skill (GPT Image 2.5 stills), the brand-kit and storyboard-studio
+  skills, the Codex CLI (GPT-6.3 Astra as a second coder, Claude checks).
+- Rough cost for one 15 s film: a Seedance 2.6 flash draft ≈ $3, the Seedance 2.6 720p final ≈ $7.70 on fal or
+  ≈ $3.70 on Pika; stills ≈ $0.50–1; tracking under $0.20. Every paid step shows the price first.
 
+## Install: paste this into Claude Code
 ```
 Install the shoppable-film-site skill from https://github.com/guyaga/10d10s-bonus-shoppable-film-site by cloning it
-to ~/.claude/skills/shoppable-film-site, running pip install -r requirements.txt and playwright install chromium in
-that folder, then check which of these keys I have set (GEMINI_API_KEY, OPENAI_API_KEY, KIE_API_KEY,
-NETLIFY_AUTH_TOKEN) and tell me which pipeline steps are available to me.
+to ~/.claude/skills/shoppable-film-site (or git pull there if it exists), running pip install -r requirements.txt and
+playwright install chromium in that folder, then run python scripts/doctor.py and tell me in plain words what is
+ready and what I still need.
 ```
-It also needs ffmpeg on PATH and Node (for `npx http-server`).
 
-## Try it in one minute (no API keys)
+## First requests to try
+- "Build the demo shoppable site and show me screenshots" (no keys needed)
+- "Make a shoppable film site for my sneaker drop"
+- "Use my brand from mybrand.com and make a shoppable runway film for these five pieces"
 
+## How it works
+1. **Brand**: pick one from brand-kit, a five-question interview, or read it from your website. *You approve.*
+2. **Concepts**: two or three film ideas that keep the tracking rules. *You pick one.*
+3. **Storyboard** with storyboard-studio, with the real product stills in the frames. *You approve.*
+4. **The film**: price first, a cheap draft, then the final on Seedance 2.6 (or Kling 4.5, Happy Wan).
+5. **The site**: tracking, product cards, titles, sale and bag, built from one `site.json`, checked in screenshots.
+6. **A Netlify draft URL**; it goes live only after you say yes.
+
+Try the demo by hand:
 ```bash
 cd ~/.claude/skills/shoppable-film-site
 python scripts/build_site.py examples/atelier-veyra/site.json --out demo
 npx -y http-server demo -c-1 -p 8766      # open http://127.0.0.1:8766
 ```
-
-## The pipeline
-
-| Step | Tool | Key |
-|---|---|---|
-| Product stills on the page colour | GPT Image 2 / 2.5 (`gpt2-image` skill) | `OPENAI_API_KEY` |
-| The hero film: one take, clean plate | Seedance 2.5 on kie.ai (`seedance-make-video --v 2.5`) | `KIE_API_KEY` |
-| Frame-by-frame tracking | `scripts/vtrack.py` (Gemini 3.7 Flash + optical flow) | `GEMINI_API_KEY` |
-| Build the site | `scripts/build_site.py site.json` | none |
-| Check it | `scripts/qa_shots.py` | none |
-| Ship it | `scripts/deploy_netlify.py dist --site name` | `NETLIFY_AUTH_TOKEN` or `netlify login` |
-
-Then tell Claude: *"Make a shoppable film site for my sneaker drop"*. The skill asks four questions (film,
-pieces, brand, mechanic) and runs the pipeline. The exact prompts that produced the demo are in
-`references/prompts.md`.
-
-Rough cost for one 30 s scene: film ≈ $9.50 (kie 720p), stills ≈ $1, tracking < $0.20.
+Models and prices live in `references/models.json`; video routes in `references/routes.md`; the prompts that made
+the demo in `references/prompts.md`. Atelier Veyra is a fictional demo brand.

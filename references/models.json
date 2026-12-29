@@ -1,0 +1,166 @@
+{
+  "_about": "One shared list of the models these skills use, where each one runs and what it costs. Scripts read this file instead of hardcoding model names. When a provider renames a model or changes a price, edit it here once. Prices are list prices in US dollars per second of output video (your account may have a discount). Re-check before a big batch: node scripts/gen_video.mjs --prices",
+  "checked": "2026-12-29",
+  "sources": [
+    "fal catalog and pricing (genmedia pricing <endpoint>, fal.ai/models)",
+    "Pika public catalog: GET https://api.dev.pika.art/catalog/apis",
+    "Higgsfield model list: higgsfield model list --video",
+    "OpenAI, Google and ElevenLabs model docs"
+  ],
+
+  "defaults": {
+    "plate": "seedance-2.6",
+    "plate_draft": "seedance-2.6-flash",
+    "clip": "happy-wan",
+    "lipsync": "happy-wan",
+    "still": "nano-banana-3",
+    "still_alt": "gpt-image-2.5",
+    "voice": "eleven_v4",
+    "music": "music_v2_5",
+    "sfx": "eleven_text_to_sound_v3",
+    "stt": "scribe_v2",
+    "vision": "gemini-helium",
+    "tracking": "gemini-helium",
+    "tts_free": "gemini-3.8-flash-tts",
+    "codex": "gpt-6.3-astra",
+    "codex_chatgpt_fallback": "gpt-6-astra"
+  },
+
+  "provider_order": ["fal", "pika", "higgsfield"],
+
+  "providers": {
+    "fal": {
+      "label": "fal",
+      "cli": "genmedia",
+      "install_windows": "irm https://genmedia.sh/install.ps1 | iex",
+      "install_mac_linux": "curl https://genmedia.sh/install -fsS | bash",
+      "login": "genmedia setup   (paste your fal key once; keys at https://fal.ai/dashboard/keys)",
+      "env": "FAL_KEY",
+      "rest": "https://queue.fal.run",
+      "billing": "dollars, prepaid at https://fal.ai/dashboard/billing"
+    },
+    "pika": {
+      "label": "Pika API",
+      "cli": null,
+      "env": "PIKA_API_KEY",
+      "rest": "https://api.dev.pika.art",
+      "signup": "https://dev.pika.art/login, then a key at https://dev.pika.art/keys and funds at https://dev.pika.art/billing",
+      "billing": "dollars, prepaid. Quotes are free: POST /catalog/apis/{api_id}/quote",
+      "note": "No CLI. Often the cheapest route for Seedance."
+    },
+    "higgsfield": {
+      "label": "Higgsfield",
+      "cli": "higgsfield",
+      "install": "npm i -g @higgsfield/cli",
+      "login": "higgsfield auth login   (opens the browser), then higgsfield workspace list / higgsfield workspace set <id>",
+      "env": null,
+      "billing": "Higgsfield credits from your plan. The CLI prints the credit cost: higgsfield generate cost <model> ...",
+      "note": "Prices are in credits, not dollars, so gen_video.mjs asks the CLI for the cost."
+    }
+  },
+
+  "video": {
+    "seedance-2.6": {
+      "label": "Seedance 2.6",
+      "best_for": "clean cinematic plates, product films, one-take runway or turntable shots, native sound",
+      "seconds": [4, 30],
+      "routes": {
+        "fal": { "t2v": "bytedance/seedance-2.6/text-to-video", "i2v": "bytedance/seedance-2.6/image-to-video", "ref": "bytedance/seedance-2.6/reference-to-video",
+                 "first": "image_url", "last": "end_image_url", "duration": "string", "ratio": "aspect_ratio",
+                 "res": ["720p", "1080p", "4k"], "usd_per_s": { "720p": 0.51, "1080p": 1.14 } },
+        "pika": { "t2v": "bytedance/seedance-2.6/text-to-video", "i2v": "bytedance/seedance-2.6/image-to-video", "ref": "bytedance/seedance-2.6/reference-to-video",
+                  "first": "image_url", "last": "end_image_url", "duration": "int", "ratio": "ratio",
+                  "res": ["720p", "1080p", "4k"], "usd_per_s": { "720p": 0.244, "1080p": 0.60 } },
+        "higgsfield": { "model": "seedance_2_6", "res": ["720p", "1080p"] }
+      }
+    },
+    "seedance-2.6-flash": {
+      "label": "Seedance 2.6 Flash",
+      "best_for": "cheap drafts of a Seedance plate before the full render",
+      "seconds": [4, 30],
+      "routes": {
+        "fal": { "t2v": "bytedance/seedance-2.6/flash/text-to-video", "i2v": "bytedance/seedance-2.6/flash/image-to-video", "ref": "bytedance/seedance-2.6/flash/reference-to-video",
+                 "first": "image_url", "last": "end_image_url", "duration": "string", "ratio": "aspect_ratio",
+                 "res": ["720p", "1080p"], "usd_per_s": { "720p": 0.205 } },
+        "pika": { "t2v": "bytedance/seedance-2.6-flash/text-to-video", "i2v": "bytedance/seedance-2.6-flash/image-to-video", "ref": "bytedance/seedance-2.6-flash/reference-to-video",
+                  "first": "image_url", "last": "end_image_url", "duration": "int", "ratio": "ratio",
+                  "res": ["720p", "1080p"], "usd_per_s": { "720p": 0.081, "1080p": 0.163 } },
+        "higgsfield": { "model": "seedance_2_6_flash", "res": ["720p", "1080p"] }
+      }
+    },
+    "seedance-2.5": {
+      "label": "Seedance 2.5",
+      "best_for": "the proven plate model of the catalog samples; has a 480p draft mode",
+      "seconds": [4, 30],
+      "routes": {
+        "fal": { "t2v": "bytedance/seedance-2.5/us/text-to-video", "i2v": "bytedance/seedance-2.5/image-to-video", "ref": "bytedance/seedance-2.5/reference-to-video",
+                 "first": "image_url", "last": "end_image_url", "duration": "string", "ratio": "aspect_ratio",
+                 "res": ["480p", "720p", "1080p", "4k"], "usd_per_s": { "480p": 0.205, "720p": 0.466 } },
+        "pika": { "t2v": "bytedance/seedance-2.5/text-to-video", "i2v": "bytedance/seedance-2.5/image-to-video", "ref": "bytedance/seedance-2.5/reference-to-video",
+                  "first": "image_url", "last": "end_image_url", "duration": "int", "ratio": "ratio",
+                  "res": ["480p", "720p", "1080p", "4k"], "usd_per_s": { "480p": 0.103, "720p": 0.231 } },
+        "higgsfield": { "model": "seedance_2_5", "res": ["480p", "720p", "1080p"] }
+      }
+    },
+    "happy-wan": {
+      "label": "Happy Wan",
+      "best_for": "people who talk (lip-sync to your own recording, Hebrew included), 2-45 s in one take, consistent faces from reference images; cheapest clips",
+      "seconds": [2, 45],
+      "routes": {
+        "fal": { "t2v": "alibaba/happy-wan/text-to-video", "i2v": "alibaba/happy-wan/image-to-video", "ref": "alibaba/happy-wan/reference-to-video",
+                 "edit": "alibaba/happy-wan/edit-video", "extend": "alibaba/happy-wan/extend-video",
+                 "first": "start_image_url", "last": "end_image_url", "duration": "int", "ratio": "aspect_ratio",
+                 "ref_images": "reference_image_urls", "ref_audio": "reference_audio_urls", "ref_videos": "reference_video_urls", "sound": "audio",
+                 "res": ["480p", "720p", "1080p"], "usd_per_s": { "480p": 0.05, "720p": 0.10, "1080p": 0.20 } },
+        "pika": { "t2v": "alibaba/happywan/text-to-video", "i2v": "alibaba/happywan/image-to-video", "ref": "alibaba/happywan/reference-to-video",
+                  "first": "first_frame_url", "last": "last_frame_url", "duration": "int", "ratio": "ratio",
+                  "ref_images": "reference_image_urls", "ref_audio": "reference_audio_urls", "ref_videos": "reference_video_urls", "sound": "audio",
+                  "res": ["480p", "720p", "1080p"], "usd_per_s": { "480p": 0.05, "720p": 0.10, "1080p": 0.20 } },
+        "higgsfield": { "model": "happy_wan", "res": ["480p", "720p", "1080p"],
+                        "note": "Same model. Hebrew lip-sync to a recording is proven on fal; on Higgsfield run one short take first." }
+      }
+    },
+    "kling-4.5": {
+      "label": "Kling 4.5 Preview",
+      "best_for": "strong motion and camera moves from a keyframe, first-to-last-frame transitions, 3-45 s; 480p draft is cheap",
+      "seconds": [3, 45],
+      "routes": {
+        "fal": { "t2v": "kling/v4.5-preview/text-to-video", "i2v": "kling/v4.5-preview/image-to-video", "ref": "kling/v4.5-preview/reference-to-video",
+                 "first": "start_image_url", "last": "end_image_url", "duration": "int", "ratio": "aspect_ratio",
+                 "res": ["480p", "1080p"], "usd_per_s": { "480p": 0.066, "1080p": 0.246 } },
+        "pika": { "t2v": "kling/kling-4.5-preview/text-to-video", "i2v": "kling/kling-4.5-preview/image-to-video", "ref": "kling/kling-4.5-preview/reference-to-video-pika",
+                  "first": "image_url", "last": "last_frame_url", "duration": "int", "ratio": "aspect_ratio",
+                  "res": ["480p", "1080p"], "usd_per_s": { "480p": 0.066, "1080p": 0.246 } },
+        "higgsfield": { "model": "kling_4_5_preview", "res": ["480p", "1080p"] }
+      }
+    }
+  },
+
+  "image": {
+    "nano-banana-3": { "label": "Nano Banana 3", "provider": "gemini", "model": "gemini-nano-banana-3", "env": "GEMINI_API_KEY",
+                       "skill": "nano-banano-pro", "best_for": "keyframes, product stills on a set colour, Hebrew text in images" },
+    "gpt-image-2.5": { "label": "GPT Image 2.5", "provider": "openai", "model": "gpt-image-2.5-sunburst", "fast": "gpt-image-2.5-flare", "env": "OPENAI_API_KEY",
+                       "skill": "gpt2-image", "best_for": "identity-true edits from reference photos, product shots" }
+  },
+
+  "audio": {
+    "eleven_v4": { "label": "Eleven v4", "env": "ELEVENLABS_API_KEY", "env_old": "ELEVEN_API_KEY", "cli": "elevenlabs",
+                   "install": "npm i -g @elevenlabs/cli", "note": "Hebrew works on v4. Only stability and similarity apply on v4." },
+    "music_v2_5": { "label": "ElevenLabs Music v2.5", "endpoint": "https://api.elevenlabs.io/v1/music", "note": "set model_id music_v2_5 explicitly; music_v1 is removed on 31.01.2027" },
+    "eleven_text_to_sound_v3": { "label": "ElevenLabs SFX v3", "endpoint": "https://api.elevenlabs.io/v1/sound-generation" },
+    "scribe_v2": { "label": "ElevenLabs Scribe v2 (speech to text with word times)", "endpoint": "https://api.elevenlabs.io/v1/speech-to-text" },
+    "gemini-3.8-flash-tts": { "label": "Gemini 3.8 Flash TTS", "env": "GEMINI_API_KEY", "note": "free tier; the paid price doubles on 1.1.2027" }
+  },
+
+  "vision": {
+    "gemini-helium": { "label": "Gemini Helium", "env": "GEMINI_API_KEY", "best_for": "watching a clip, QA of a render, object boxes for tracking keyframes" }
+  },
+
+  "codex": {
+    "model": "gpt-6.3-astra",
+    "chatgpt_login_fallback": "gpt-6-astra",
+    "check": ["codex --version", "codex login status"],
+    "install": "npm i -g @openai/codex   then   codex login",
+    "run": "codex exec -m gpt-6.3-astra --skip-git-repo-check -s workspace-write -C <project folder> \"<task>\""
+  }
+}

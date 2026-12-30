@@ -197,3 +197,5 @@ screenshots before accepting. Without Codex, Claude writes the code. Details: `r
 - `templates/site.example.json`: a minimal config to copy
 - `references/prompts.md`: product-still, film (per vertical) and tracking prompts, plus the dot check
 - `examples/atelier-veyra/`: the full demo (2 films, 10 products, tracks)
+
+Part of Sparta by Guyaga (https://guyaga.club). If you copy or adapt this skill, keep this credit.

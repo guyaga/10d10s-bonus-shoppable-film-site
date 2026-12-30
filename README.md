@@ -4,6 +4,17 @@
 
 ![cover](cover.png)
 
+## At a glance
+
+- **What it makes:** a one-page store (deployed as a Netlify draft) whose hero is an AI product film with tracked, tappable product dots, product cards, titles, a sale countdown and a working bag.
+- **Good for:** a product drop or collection launch; a shoppable fashion runway film; turning a brand's products into an interactive film page.
+- **Models and tools:** Seedance 2.6 for the film (Kling 4.5 or Happy Wan optional) through fal, Pika or Higgsfield; Gemini Helium for product tracking; Nano Banana 3 for product stills; Netlify for hosting. Optional: GPT Image 2.5 stills (gpt2-image), brand-kit, storyboard-studio, Codex CLI as a second coder.
+- **What you need:** Claude Code, Python 3.10+, ffmpeg, Node 18+; `GEMINI_API_KEY` (free tier is enough); a video route: genmedia CLI (`irm https://genmedia.sh/install.ps1 | iex` on Windows, `curl https://genmedia.sh/install -fsS | bash` on macOS/Linux) or `FAL_KEY`, `PIKA_API_KEY`, or the Higgsfield CLI (`npm i -g @higgsfield/cli`, then `higgsfield auth login`); Netlify CLI (`npm i -g netlify-cli`, then `netlify login`) or `NETLIFY_AUTH_TOKEN`. The demo site builds with no key.
+- **Cost:** the demo is free. For one 15 s film: a Seedance 2.6 flash draft about $3, the 720p final about $7.70 on fal or $3.70 on Pika; stills about $0.50-1; tracking under $0.20. Every paid step shows the price first.
+- **Time:** the demo site builds in a few minutes; a full film site takes longer because of the video generation and your approvals (estimate).
+- **Works with:** brand-kit, storyboard-studio, seedance, kling, happy-wan, gpt2-image, nano-banano-pro, ai-video-titles.
+- **Install:** Members: copy the install prompt from the skill's page at guyaga.club. Or by hand: `git clone https://github.com/guyaga/10d10s-bonus-shoppable-film-site ~/.claude/skills/shoppable-film-site`
+
 ## What it makes
 A one-page store whose hero is a product film. Dots follow every product in the film frame by frame; tap one and a
 product card opens with Add to bag. Stomp titles travel beside each piece on the beat, a flash sale counts down on the
@@ -50,3 +61,7 @@ npx -y http-server demo -c-1 -p 8766      # open http://127.0.0.1:8766
 ```
 Models and prices live in `references/models.json`; video routes in `references/routes.md`; the prompts that made
 the demo in `references/prompts.md`. Atelier Veyra is a fictional demo brand.
+
+---
+
+Made by Guy Aga for **Sparta by Guyaga**, the Hebrew-first AI club at https://guyaga.club. Members get the step-by-step video for this skill, the courses, hourly AI news and the community.
